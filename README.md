@@ -1,6 +1,6 @@
 # k-container-exec
 
-K0976 · 容器命令会话 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0976 · 容器命令会话 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 容器命令执行会话管理器，校验容器运行态、命令非空、TTY 与 detach 模式合法性以及并发 exec 会话上限。
 
@@ -11,7 +11,7 @@ K0976 · 容器命令会话 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import container_exec;`：
 
 ```sh
-k add kense-labs/k-container-exec --version "^0.1.0"
+k add kense-labs/k-container-exec --version "^0.1.1"
 k lock
 k audit
 ```
