@@ -1,0 +1,8 @@
+{
+  "scope": "容器命令执行会话管理器，校验容器运行态、命令非空、TTY 与 detach 模式合法性以及并发 exec 会话上限。",
+  "domain": "容器状态（0..2）、活跃会话数、命令与 TTY/detach 组合共 48 组会话启动校验。",
+  "mutant": [
+    "    if c.active_execs >= c.max_execs {",
+    "    if c.active_execs > c.max_execs {"
+  ]
+}
