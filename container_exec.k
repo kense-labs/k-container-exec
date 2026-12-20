@@ -1,7 +1,7 @@
 namespace container_exec;
 
 import std;
-import .internal.core;
+import .internal.container_exec_core;
 
 // state: 0=stopped, 1=running, 2=paused
 struct ContainerRef {
@@ -27,7 +27,7 @@ fn exec_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn start_exec(c: ContainerRef&, cmd: const u8[:], detach: bool) -> ExecSession {
-    if !core::is_running(c.state) {
+    if !container_exec_core::is_running(c.state) {
         return ExecSession { ok: false, rc: 1, .. };
     }
     if cmd.len == 0 || c.max_execs <= 0 {
