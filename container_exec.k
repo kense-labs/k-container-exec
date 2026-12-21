@@ -18,7 +18,7 @@ struct ExecSession {
     stream_attached: bool = false,
 }
 
-fn exec_diagnostic(rc: i64) -> const u8[:] {
+inline fn exec_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "container_not_running"; }
     if rc == 2 { return "empty_exec_command"; }
@@ -26,7 +26,7 @@ fn exec_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn start_exec(c: ContainerRef&, cmd: const u8[:], detach: bool) -> ExecSession {
+inline fn start_exec(c: ContainerRef&, cmd: const u8[:], detach: bool) -> ExecSession {
     if !container_exec_core::is_running(c.state) {
         return ExecSession { ok: false, rc: 1, .. };
     }
